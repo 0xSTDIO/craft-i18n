@@ -2931,6 +2931,7 @@ size = 30686
 licence = "GPL-3.0-only"
 class = "Download-only"
 name = "मराठी"
+note = "At commit 758b1aa6bd073d5cfd728990f673257472e1ad19, README.md says ‘Libreoffice Spell Checker - for 11 Indian languages like Hindi, Marathi, Bengali, Gujarati etc.’; the root LICENSE says ‘GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007’. Neither file gives a file-specific notice or author attribution for usr/share/hunspell/mr_IN.aff, so the evidence is repository-level."
 
 [[file]]
 locale = "mr"
@@ -2941,6 +2942,7 @@ sha256 = "c91c6019a24dbb9c54533226761fd25182ac473dc27be096fadda9da3867f65a"
 size = 1048034
 licence = "GPL-3.0-only"
 class = "Download-only"
+note = "At commit 758b1aa6bd073d5cfd728990f673257472e1ad19, README.md says ‘Libreoffice Spell Checker - for 11 Indian languages like Hindi, Marathi, Bengali, Gujarati etc.’; the root LICENSE says ‘GNU GENERAL PUBLIC LICENSE, Version 3, 29 June 2007’. Neither file gives a file-specific notice or author attribution for usr/share/hunspell/mr_IN.dic, so the evidence is repository-level."
 
 [[file]]
 locale = "mr"
