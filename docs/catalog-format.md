@@ -48,7 +48,8 @@ An `@plural` row's source text is `one|other` English forms, both with the same 
 translation lists the locale's plural forms, `|`-separated, in CLDR order (`zero`, `one`, `two`,
 `few`, `many`, `other`, leaving out those the language doesn't use). The number of forms is the
 CLDR cardinal categories whole numbers 0 to 1000 reach: 1 for Japanese, 2 for French, 3 for
-Russian, 6 for Arabic.
+Russian, 6 for Arabic. A language CLDR has no plural rules for (Klingon, `tlh`) has no `@plural` rows:
+the apps show its plurals in English, so CI rejects them.
 
 ```
 @plural	{n} page|{n} pages	{n} page|{n} pages

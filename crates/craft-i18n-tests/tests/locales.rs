@@ -143,6 +143,17 @@ fn plural_count_by_locale() {
     );
 }
 
+/// A language with no plural rules (Klingon) passes, but its `@plural` rows don't.
+#[test]
+fn no_plural_rules_rejects_only_plural_rows() {
+    let common = format!("{H}{NAME}\tSave\tpol\n@plural\t{{n}} a|{{n}} b\t{{n}} x\n");
+    assert_problems(
+        "plural-tlh",
+        &[("locales/tlh/common.tsv", &common)],
+        &["locales/tlh/common.tsv: line 4:"],
+    );
+}
+
 #[test]
 fn msg_templates_one_good_two_bad() {
     // Good: literal text around a placeholder. Bad: no literal text; two placeholders in a row.

@@ -41,10 +41,9 @@ pub fn check_tree(root: &Path) -> Vec<String> {
             problems.push(format!("locales/{locale}: {e}"));
             continue;
         }
-        let forms = plural_forms(&locale).unwrap_or_else(|e| {
-            problems.push(format!("locales/{locale}: {e}"));
-            1
-        });
+        // A language CLDR has no plural rules for (`tlh`) still loads in the apps, with plurals in
+        // English; 0 forms makes every `@plural` row of it a problem.
+        let forms = plural_forms(&locale).unwrap_or(0);
         let files = match entries(&dir) {
             Ok(files) => files,
             Err(e) => {
