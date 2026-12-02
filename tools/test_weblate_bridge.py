@@ -74,6 +74,16 @@ class Bridge(unittest.TestCase):
         self.assertIn('msgstr[2] ""\n', self.po_file("common", "ru"))
         self.assertTrue((self.po / "common" / "common.pot").exists())
 
+    def test_a_locale_without_plural_rules_gets_no_plural_rows(self):
+        table = self.root / "tools" / "plural_forms.tsv"
+        table.write_text(TABLE + "tlh\t0\t0\n", encoding="utf-8")
+        self.write("tlh", "common", ("@id", "language.name", "tlhIngan Hol"), ("", "Open", "poSmoH"))
+        self.export()
+        po = self.po_file("common", "tlh")
+        self.assertIn("Plural-Forms: nplurals=1; plural=(0);", po)
+        self.assertIn('msgid "Open"\nmsgstr "poSmoH"\n', po)
+        self.assertNotIn("@plural", po)
+
     def test_unchanged_round_trip_changes_nothing(self):
         before = {p: p.read_bytes() for p in (self.root / "locales").rglob("*.tsv")}
         self.export()

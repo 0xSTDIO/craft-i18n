@@ -236,7 +236,8 @@ def header(component, locale, table):
               "Content-Transfer-Encoding: 8bit\\n"]
     if locale:
         n, expr = table[locale]
-        lines.append(f"Plural-Forms: nplurals={n}; plural=({expr});\\n")
+        # gettext needs nplurals >= 1; a locale with 0 (no plural rules) is offered no @plural rows.
+        lines.append(f"Plural-Forms: nplurals={max(n, 1)}; plural=({expr});\\n")
     return 'msgid ""\nmsgstr ""\n' + "".join(f'"{l}"\n' for l in lines)
 
 
@@ -295,6 +296,8 @@ def export(po_dir, base_dir, root):
                    for e in existing if e["id"] != ""}
             body = ""
             for k in keys:
+                if n == 0 and k[0] == PLURAL:
+                    continue
                 value = values.get(k, "")
                 was = old.get(k)
                 flags = was[0] if was and was[1] == value else set()

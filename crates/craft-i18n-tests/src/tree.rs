@@ -43,7 +43,14 @@ pub fn check_tree(root: &Path) -> Vec<String> {
         }
         // A language CLDR has no plural rules for (`tlh`) still loads in the apps, with plurals in
         // English; 0 forms makes every `@plural` row of it a problem.
-        let forms = plural_forms(&locale).unwrap_or(0);
+        let forms = match plural_forms(&locale) {
+            Ok(n) => n,
+            Err(e) if e.contains("no plural rules") => 0,
+            Err(e) => {
+                problems.push(format!("locales/{locale}: {e}"));
+                1
+            }
+        };
         let files = match entries(&dir) {
             Ok(files) => files,
             Err(e) => {
