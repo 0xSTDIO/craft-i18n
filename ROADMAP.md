@@ -1,6 +1,6 @@
 # craft-i18n roadmap
 
-> **Last updated:** 2026-11-26 · **Change:** minor (RFC-0011 rollout: Apps table, Drafts)
+> **Last updated:** 2026-12-02 · **Change:** minor (RFC-0011 rollout: Apps table, Drafts)
 
 Shared translations for the storytold Crafting Apps: one catalog per locale for shared strings,
 one per app, checked in CI and embedded by each app at build time. Vocabulary is in
@@ -82,6 +82,7 @@ Craft Anything, AutoCraft and TokenCraft surveyed 2026-11-26). Locale counts exc
 | Craft Anything | own TSV (no context) | 16 | none | no |
 | AutoCraft | web (TypeScript) | 0 | – | not planned: needs a JavaScript loader |
 | TokenCraft | web (React) | 0 | – | not planned: needs a JavaScript loader |
+| StencilCraft | TSV (shared) | 27 initial partial catalogs (2026-11-29) | none | catalogs; app pin pending |
 
 ## Open decisions
 
@@ -113,4 +114,5 @@ Craft Anything, AutoCraft and TokenCraft surveyed 2026-11-26). Locale counts exc
 | 2026-11-03 | minor | File sizes (storytold/craft-libs#204): `@plural {n} byte\|{n} bytes` moved from 20 locales' `pdfcraft.tsv` to `common.tsv` (additive, ADR 0003); `unit` rows (`{n} KB`, `{n} MiB`, …) only where the symbol differs from English: `fr`, `ru`, `uk` |
 | 2026-11-05 | minor | CADCraft resync before its cutover (`cadcraft@b23d362` → `cadcraft@c4d9e6a`): its Greek, Hungarian, Turkish and Vietnamese catalogs (added in the app after the 3b migration) are new here; every other CADCraft catalog takes the app's added and corrected rows and drops the prompt texts the app reworded |
 | 2026-11-08 | minor | 3b: PhotoCraft cutover sync (`photocraft@8d2e615` → `photocraft@70c0911`, 12 new PhotoCraft locales: ar, az, da, fi, he, hi, nb, ro, sv, ta, th, ur; `az` is new to craft-i18n); Hebrew's 35 `@plural` rows repeat the `other` form for CLDR's third form; credits follow PhotoCraft's `LICENSE-translations.txt` |
-| 2026-11-26 | minor | RFC-0011 rollout ([#513](https://github.com/storytold/craft-i18n/issues/513)): Apps table adds TextureCraft (wired), AniCraft, MaterialCraft, Craft Anything, and AutoCraft and TokenCraft (web, not planned); 3c lists the new imports; Drafts listed beside the catalogs ([ADR 0007](docs/adr/0007-drafts-listed-beside-the-catalogs.md)); GLOSSARY: Language data cutover, Draft |
+| 2026-11-09 | patch | sr and sr-latn spelling from sociolog/serbian-dictionaries 1.1.1 (`49e667a`) instead of LibreOffice's `sr/`: LibreOffice's dictionary (4f1df64) with its errors corrected, under the same licences; check words for both |
+| 2026-12-02 | minor | RFC-0011 rollout ([#513](https://github.com/storytold/craft-i18n/issues/513)): Apps table adds TextureCraft (wired), AniCraft, MaterialCraft, Craft Anything, and AutoCraft and TokenCraft (web, not planned); 3c lists the new imports; Drafts listed beside the catalogs ([ADR 0007](docs/adr/0007-drafts-listed-beside-the-catalogs.md)); GLOSSARY: Language data cutover, Draft |

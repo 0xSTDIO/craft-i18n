@@ -19,6 +19,6 @@ parser and every app's runtime pin stay as they are.
 
 ## Consequences
 
-- The converter and the checker are to read the Draft lists (a later change; neither does yet);
-  the checker will fail a list entry whose row is missing from its catalog.
+- The converter and the checker read the Draft lists (#516): the checker fails a list entry whose
+  row is missing from its catalog, and the converter offers listed rows to Weblate as fuzzy.
 - AI rows already in catalogs before this decision are not listed as Drafts.
