@@ -459,12 +459,17 @@ mod fixtures {
     #[test]
     fn liturgical_latin_manifest_and_index_keep_the_exact_tag() {
         let locale = "la-x-liturgic";
-        let dir = std::env::temp_dir().join(format!("craft-i18n-liturgical-{}", std::process::id()));
+        let dir =
+            std::env::temp_dir().join(format!("craft-i18n-liturgical-{}", std::process::id()));
         let cache = dir.join("cache");
         std::fs::create_dir_all(&cache).unwrap();
         let mut file = Vec::new();
         for (kind, path, bytes) in [
-            (Kind::Hyphenation, "hyph-la-x-liturgic.tex", &b"\\patterns{ma1ison}\n"[..]),
+            (
+                Kind::Hyphenation,
+                "hyph-la-x-liturgic.tex",
+                &b"\\patterns{ma1ison}\n"[..],
+            ),
             (Kind::Licence, "NOTICE", &b"MIT\n"[..]),
         ] {
             let mut row = entry(locale, kind, path, "MIT", Class::Embeddable);
@@ -483,7 +488,10 @@ mod fixtures {
             for row in &mut file {
                 row.locale = malformed.into();
             }
-            assert!(!packs::check(&Manifest { file }, &checks, &licences).is_empty(), "{malformed}");
+            assert!(
+                !packs::check(&Manifest { file }, &checks, &licences).is_empty(),
+                "{malformed}"
+            );
         }
         let opts = packs::BuildOptions {
             cache,
