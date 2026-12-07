@@ -423,6 +423,7 @@ mod fixtures {
         let c = words();
         assert!(packs::checks_for(&c, "nl-be").is_some());
         assert!(packs::checks_for(&c, "fr").is_none());
+        assert!(packs::checks_for(&c, "nl-x-liturgic").is_none());
     }
 
     #[test]
@@ -488,9 +489,10 @@ mod fixtures {
             for row in &mut file {
                 row.locale = malformed.into();
             }
+            let errors = packs::check(&Manifest { file }, &checks, &licences);
             assert!(
-                !packs::check(&Manifest { file }, &checks, &licences).is_empty(),
-                "{malformed}"
+                errors.iter().any(|e| e.contains(malformed)),
+                "{malformed}: {errors:?}"
             );
         }
         let opts = packs::BuildOptions {

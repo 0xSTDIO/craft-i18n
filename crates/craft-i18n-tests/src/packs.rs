@@ -283,10 +283,14 @@ pub fn load_checks(dir: &Path) -> Result<BTreeMap<String, Checks>, String> {
     Ok(out)
 }
 
-/// The checks for `locale`: its own file, else its language's (`es-mx` uses `es`).
+/// The checks for `locale`: its own file, else its language's (`es-mx` uses `es`). A private-use
+/// tag (`la-x-liturgic`) is a distinct edition, so it never falls back to its language.
 #[must_use]
 pub fn checks_for<'a>(checks: &'a BTreeMap<String, Checks>, locale: &str) -> Option<&'a Checks> {
     checks.get(locale).or_else(|| {
+        if locale.contains("-x-") {
+            return None;
+        }
         let lang = locale.split('-').next().unwrap_or(locale);
         checks.get(lang)
     })
